@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador del Efecto Fotoeléctrico</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <script>
+        // Configuración de MathJax para que use TeX (LaTeX)
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+</head>
+<body onload="calcularFotoelectrico()">
+    <div class="container">
+        <h1>💡 Simulador del Efecto Fotoeléctrico</h1>
+        
+        <p class="formula-intro">Fórmula de Einstein: $$E_k = hf - \phi$$</p>
+
+        <div class="controls">
+            <label for="frequency">Frecuencia de Luz ($f$ en $10^{14}$ Hz):</label>
+            <input type="number" id="frequency" value="7.0" step="0.1" min="0" oninput="calcularFotoelectrico()">
+            <p class="note">Rango típico: 4.0 (Rojo) a 8.0 (Azul/UV)</p>
+
+            <label for="workFunction">Función de Trabajo ($\phi$ en eV):</label>
+            <input type="number" id="workFunction" value="2.5" step="0.1" min="0" oninput="calcularFotoelectrico()">
+            <p class="note">Ejemplos: Potasio $\approx 2.3$, Calcio $\approx 2.9$, Plata $\approx 4.7$</p>
+
+            <label for="intensity">Intensidad de Luz:</label>
+            <input type="range" id="intensity" value="50" min="0" max="100" step="1" oninput="calcularFotoelectrico()">
+            <span id="intensityValue">50%</span>
+        </div>
+        
+        <hr>
+
+        <div class="results-area">
+            <p>Energía del Fotón ($E$): <span id="photonEnergy" class="value-display">...</span> eV</p>
+            <p>Frecuencia Umbral ($f_0$): <span id="thresholdFreq" class="value-display">...</span></p>
+            <p>Energía Cinética Máxima ($E_k$): <span id="kineticEnergy" class="value-display">...</span> eV</p>
+            
+            <div id="resultMessage" class="message">Esperando cálculos...</div>
+        </div>
+    </div>
+
+    <div class="visualization-container">
+        <h2>Visualización</h2>
+        <div class="visualization-area">
+            <div id="lightSource" class="light-source"></div>
+            <div id="metalPlate" class="metal-plate"></div>
+            <div id="electronContainer">
+                </div>
+            <p class="caption">Placa Metálica</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+/* Paleta Oscura */
+:root {
+    --bg-color: #1a1a1a;
+    --text-color: #e0e0e0;
+    --primary-color: #ffcc00; /* Amarillo para la luz y electrones */
+    --secondary-color: #61affe; /* Azul para el mensaje */
+    --container-bg: #2b2b2b;
+    --metal-color: #9e9e9e;
+}
+
+/* Estilo General y Fondo Negro */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+}
+
+.container, .visualization-container {
+    background-color: var(--container-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    width: 90%;
+    max-width: 650px;
+    margin-bottom: 20px;
+    border: 1px solid #333;
+}
+
+h1 {
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 10px;
+}
+h2 {
+    color: var(--text-color);
+    text-align: center;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+/* Controles de Entrada */
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input[type="number"], input[type="range"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 5px;
+    box-sizing: border-box;
+    background-color: #3a3a3a;
+    color: var(--text-color);
+}
+
+.note {
+    font-size: 0.8em;
+    color: #888;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+/* Resultados */
+.results-area p {
+    font-size: 1.1em;
+    margin: 10px 0;
+}
+.value-display {
+    color: var(--primary-color);
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+.message {
+    padding: 10px;
+    margin-top: 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+}
+.message.active {
+    background-color: #2e8b5750; /* Verde oscuro semi-transparente */
+    border: 1px solid #3cb371;
+    color: #90ee90;
+}
+.message.inactive {
+    background-color: #dc143c50; /* Rojo oscuro semi-transparente */
+    border: 1px solid #ff4500;
+    color: #ffb6c1;
+}
+
+/* --- Visualización --- */
+.visualization-area {
+    width: 100%;
+    height: 250px;
+    position: relative;
+    background-color: #000000;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.light-source {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 30px;
+    height: 30px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--primary-color), 0 0 5px var(--primary-color);
+}
+
+.metal-plate {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 30px;
+    background-color: var(--metal-color);
+    border-radius: 5px;
+    border: 2px solid #636363;
+}
+
+.caption {
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.8em;
+    color: #aaa;
+}
+
+#electronContainer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.electron {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    opacity: 0.8;
+    box-shadow: 0 0 5px var(--primary-color);
+    transition: transform linear; /* El tiempo será determinado por JS */
+}
